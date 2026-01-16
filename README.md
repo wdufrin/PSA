@@ -61,3 +61,21 @@ npm run dev
 ## Tech Stack
 - **Frontend**: React, TypeScript, Tailwind CSS (v4), Framer Motion, Lucide React.
 - **Backend**: Python, FastAPI, Google API Client (`google-api-python-client`).
+
+## Reference Commands
+This application mimics the logic of the following `gcloud` commands:
+
+### List Cloud SQL with Private Network
+```bash
+gcloud sql instances list \
+  --project=YOUR_PROJECT_ID \
+  --format="table(name, settings.ipConfiguration.privateNetwork)" \
+  --filter="settings.ipConfiguration.privateNetwork:*"
+```
+
+### Inspect PSC Configuration
+```bash
+gcloud sql instances describe INSTANCE_NAME \
+  --project=YOUR_PROJECT_ID \
+  --format="json(settings.ipConfiguration.pscConfig)"
+```
