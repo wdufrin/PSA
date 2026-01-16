@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    background-color: #020202;
+    color: #e0e0e0;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.08), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.08), transparent 25%);
+}
+
+.cyber-card {
+    background: rgba(10, 10, 16, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.cyber-input:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    outline: none;
+}
+
+.cyber-button {
+    background: linear-gradient(45deg, #00f0ff, #00a0aa);
+    color: #000;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.cyber-button:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+/* Custom Utilities for v4 if needed, usually @theme is used now but we'll stick to css variables or just standard css for now if config is minimal */
+@theme {
+    --color-cyber: #00f0ff;
+    --color-cyber-dark: #00a0aa;
+    --color-cyber-bg: #050505;
+    --color-cyber-card: #0a0a10;
+    --color-cyber-text: #e0e0e0;
+    --color-cyber-accent: #ff003c;
+
+    --font-mono: "JetBrains Mono", monospace;
+
+    --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @keyframes pulse-glow {
+
+        0%,
+        100% {
+            opacity: 1;
+            filter: brightness(1);
+        }
+
+        50% {
+            opacity: .7;
+            filter: brightness(1.2);
+        }
+    }
+}
